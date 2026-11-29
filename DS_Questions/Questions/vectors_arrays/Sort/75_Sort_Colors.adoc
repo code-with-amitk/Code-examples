@@ -1,0 +1,199 @@
+:toc:
+:toclevels: 5
+
+== link:https://leetcode.com/problems/sort-colors/description/[75. Sort Colors]
+You are given an array nums with n objects colored red, white, or blue, sort them in-place so that objects of the same color are adjacent, with the colors in the order red, white, and blue.
+
+We will use the integers 0, 1, and 2 to represent the color red, white, and blue, respectively.
+
+You must solve this problem without using the library's sort function.
+```
+Example 1:
+Input: nums = [2,0,2,1,1,0]
+Output: [0,0,1,1,2,2]
+Explanation:
+The array has two 0s, two 1s, and two 2s. Sorting them in-place places all 0s first, then all 1s, then all 2s.
+
+Example 2:
+Input: nums = [2,0,1]
+Output: [0,1,2]
+Explanation:
+The array has one each of 0, 1, and 2, arranged in-place in the order 0, 1, 2.
+```
+
+== Approach (3 pointer)
+- Move 0 to left in array, keep 1 in mid and move 2 to right side in array
+- Take 3 pointers (lo=0, mid=0, hi=size-1)
+```
+2   0    2   1   1   0
+lo                   hi
+mid
+```
+- if (element[mid] == 2). Swap with high. and decrement hi
+```
+0   0    2   1   1   2
+lo               hi
+mid
+```
+- if (element[mid] == 0). Move to left side of array. increment lo, mid
+```
+0   0    2   1   1   2
+lo               hi
+    mid
+
+0   0    2   1   1   2
+    lo           hi
+        mid
+
+0   0    1   1   2   2
+    lo       hi
+        mid
+```
+- if (element[mid] == 1), just increment mid. element is at correct place
+
+
+== Complexity
+- Time complexity: O(n)
+
+- Space complexity: O(1)
+
+== Code
+=== CPP
+```cpp
+class Solution {
+public:
+    void sortColors(vector<int>& nums) {
+        int lo = 0;
+        int hi = nums.size() - 1;
+        int mid = 0;
+
+        while (mid <= hi) {
+            if (nums[mid] == 0) {
+                // Move 0 to left side of array
+                swap(nums[lo], nums[mid]);
+                lo++; mid++;
+            } else if (nums[mid] == 1) {
+                // 1 should be in mid
+                mid++;
+            } else {    // 2
+                // 2 should be moved to right
+                swap(nums[mid], nums[hi]);
+                hi--;
+            }
+        }
+    }
+};
+```
+
+=== Go
+```go
+func sortColors(nums []int)  {
+	lo := 0
+	hi := len(nums) - 1
+	mid := 0
+
+	for mid <= hi {
+		if nums[mid] == 0 {
+			nums[lo], nums[mid] = nums[mid], nums[lo]
+			lo += 1
+			mid += 1
+		} else if nums[mid] == 1 {
+			mid += 1
+		} else {
+			nums[mid], nums[hi] = nums[hi], nums[mid]
+			hi -= 1
+		}
+	}
+}
+```
+
+=== C#
+```c#
+public class Solution {
+    public void SortColors(int[] nums) {
+                int lo = 0;
+        int hi = nums.Length - 1;
+        int mid = 0;
+
+        while (mid <= hi) {
+            if (nums[mid] == 0) {
+                // Move 0 to left side of array
+                //swap(nums[lo], nums[mid]);
+                (nums[lo], nums[mid]) = (nums[mid], nums[lo]);
+                lo++; mid++;
+            } else if (nums[mid] == 1) {
+                // 1 should be in mid
+                mid++;
+            } else {    // 2
+                // 2 should be moved to right
+                (nums[mid], nums[hi]) = (nums[hi], nums[mid]);
+                hi--;
+            }
+        }
+    }
+}
+```
+
+=== Python
+```py
+class Solution:
+    def sortColors(self, nums: list[int]) -> None:
+        """
+        Do not return anything, modify nums in-place instead.
+        """
+        lo = 0
+        hi = len(nums) - 1
+        mid = 0
+
+        while mid <= hi:
+            if nums[mid] == 0:
+                # Move 0 to left side of array
+                #swap(nums[lo], nums[mid])
+                nums[lo], nums[mid] = nums[mid], nums[lo]
+                lo += 1
+                mid += 1
+            elif nums[mid] == 1:
+                # 1 should be in mid
+                mid += 1
+            else:
+                # 2 should be moved to right
+                #swap(nums[mid], nums[hi])
+                nums[mid], nums[hi] = nums[hi], nums[mid]
+                hi -= 1
+
+```
+
+=== Rust
+```rs
+impl Solution {
+    pub fn sort_colors(nums: &mut Vec<i32>) {
+        if nums.is_empty() {
+            return;
+        }
+        
+        let mut lo: usize = 0;
+        let mut mid: usize = 0;
+        let mut hi: usize = nums.len() - 1;
+
+        while mid <= hi {
+            match nums[mid] {
+                0 => {
+                    nums.swap(lo, mid);
+                    lo += 1;
+                    mid += 1;
+                }
+                1 => {
+                    mid += 1;
+                }
+                _ => {
+                    nums.swap(mid, hi);
+                    if hi == 0 {
+                        break; // Prevents usize underflow on inputs like [2]
+                    }
+                    hi -= 1;
+                }
+            }
+        }
+    }
+}
+```
