@@ -1,0 +1,138 @@
+:toc:
+:toclevels: 4
+
+= link:https://leetcode.com/problems/minimum-number-of-food-buckets-to-feed-the-hamsters[2086. Minimum Number of Food Buckets to Feed the Hamsters]
+You are given a 0-indexed string hamsters where hamsters[i] is either:
+
+'H' indicating that there is a hamster at index i, or
+'.' indicating that index i is empty.
+You will add some number of food buckets at the empty indices in order to feed the hamsters. A hamster can be fed if there is at least one food bucket to its left or to its right. More formally, a hamster at index i can be fed if you place a food bucket at index i - 1 and/or at index i + 1.
+
+Return the minimum number of food buckets you should place at empty indices to feed all the hamsters or -1 if it is impossible to feed all of them.
+
+```
+Example 1:
+Input: hamsters = "H..H"
+Output: 2
+Explanation: We place two food buckets at indices 1 and 2.
+It can be shown that if we place only one food bucket, one of the hamsters will not be fed
+
+Example 2:
+Input: hamsters = ".H.H."
+Output: 1
+Explanation: We place one food bucket at index 2.
+
+Example 3:
+Input: hamsters = ".HHH."
+Output: -1
+Explanation: If we place a food bucket at every empty index as shown, the hamster at index 2 will not be able to eat.
+```
+
+== Approach (Greedy)
+- index=0, if hamester[i]=='H' && hamester[i+1]=='.' ie there is empty slot after hamester. Place the bucket. hamester[i+1]=='B' increment count.
+```
+hamester = 'H.'
+hamester = 'HB'     <<Placed bucket, increment count=1
+```
+- index=2, if hamester[i]=='H' && hamester[i-1]=='B' ie there is already a placed bucket before hamester. continue. Donot increment count
+```
+hamester = 'H.H'
+hamester = 'HBH'  <<<<<<<continue
+```
+- index=4, if hamester[i]=='H' && hamester[i-1]!='B' ie there is no bucket before hamester. Place it and increment count.
+```
+hamester = 'H.H.H'
+hamester = 'HBHBH'  <<< Place bucket
+```
+- We only count placed buckets.
+
+== Complexity
+- Time complexity: O(1)
+- Space complexity: O(n)
+
+== Code
+=== CPP
+```cpp
+class Solution {
+public:
+    int minimumBuckets(string hamsters) {
+        int n = hamsters.size();
+        int count = 0;
+
+        for (int i = 0; i < n; i++) {
+            if (hamsters[i] == 'H') {
+                if (i > 0 && hamsters[i - 1] == 'B') {
+                    continue;
+                }
+                if (i < n - 1 && hamsters[i + 1] == '.') {
+                    hamsters[i + 1] = 'B';
+                    count++;
+                } else if (i > 0 && hamsters[i - 1] == '.') {
+                    hamsters[i - 1] = 'B';
+                    count++;
+                } else {
+                    return -1;
+                }
+            }
+        }
+
+        return count;
+    }
+};
+```
+
+=== C#
+In C#, string is immutable, so convert hamsters to a char[] first before marking placed buckets with 'B'.
+```c#
+public class Solution {
+    public int MinimumBuckets(string hamsterss) {
+         int n = hamsterss.Length;
+        int count = 0;
+        char[] hamsters = hamsterss.ToCharArray();
+
+        for (int i = 0; i < n; i++) {
+            if (hamsters[i] == 'H') {
+                if (i > 0 && hamsters[i - 1] == 'B') {
+                    continue;
+                }
+                if (i < n - 1 && hamsters[i + 1] == '.') {
+                    hamsters[i + 1] = 'B';
+                    count++;
+                } else if (i > 0 && hamsters[i - 1] == '.') {
+                    hamsters[i - 1] = 'B';
+                    count++;
+                } else {
+                    return -1;
+                }
+            }
+        }
+
+        return count;
+    }
+}
+```
+
+=== Python
+In Python, str is immutable. Convert to a mutable list first
+```py
+class Solution:
+    def minimumBuckets(self, hamsterss: str) -> int:
+        n = len(hamsterss)
+        count = 0
+        hamsters = list(hamsterss)
+
+        for i in range(n):
+            if hamsters[i] == 'H':
+                if i > 0 and hamsters[i - 1] == 'B':
+                    continue
+                if i < n - 1 and hamsters[i + 1] == '.':
+                    hamsters[i + 1] = 'B'
+                    count += 1
+                elif i > 0 and hamsters[i - 1] == '.':
+                    hamsters[i - 1] = 'B'
+                    count += 1
+                else:
+                    return -1
+
+        return count
+```
