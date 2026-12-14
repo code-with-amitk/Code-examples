@@ -129,12 +129,12 @@ int main(void) {
 ```
 
 <a name=pv></a>
-## Pure Virtual Function
-- We want classes to inherit it and implement the PVF. Always needs to be overridden in derv class
+## Abstract class/Pure Virtual Function/Interface
+- When we want classes to inherit the base class and implement the pure virtual functions/PVF present in the base class, then base class should be pure virtual. This class always needs to be overridden in derv class.
 - **Pure Virtual (= 0):** Tells the compiler that this class cannot be instantiated directly and that derived classes must provide the implementation.
-- **No Member Variables:** True interfaces in C++ contain no data members, only behavior declarations.
-- **Virtual Destructor (virtual ~A() = default):** Ensures that if a derived object is deleted via an interface pointer, the derived object's destructor is called properly.
-- Abstract_class can have other non-virtual functions defined in it.
+- **No Member Variables:** Abstract class in C++ contain no data members, only function declarations.
+- **Virtual Destructor (virtual ~A() = default):** Virtual destructor must be present to ensures that if a derived object is deleted via an interface pointer, the derived object's destructor is called properly.
+- Abstract class can have other non-virtual functions defined in it as well.
 ```cpp
 class A{                                        //ABSTRACT CLASS having PVF
 public:
