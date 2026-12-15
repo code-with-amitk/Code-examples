@@ -1,0 +1,143 @@
+:toc:
+:toclevels: 4
+
+= link:https://leetcode.com/problems/find-all-groups-of-farmland/[1992. Find All Groups of Farmland]
+You are given a 0-indexed m x n binary matrix land where a 0 represents a hectare of forested land and a 1 represents a hectare of farmland.
+
+To keep the land organized, there are designated rectangular areas of hectares that consist entirely of farmland. These rectangular areas are called groups. No two groups are adjacent, meaning farmland in one group is not four-directionally adjacent to another farmland in a different group.
+
+land can be represented by a coordinate system where the top left corner of land is (0, 0) and the bottom right corner of land is (m-1, n-1). Find the coordinates of the top left and bottom right corner of each group of farmland. A group of farmland with a top left corner at (r1, c1) and a bottom right corner at (r2, c2) is represented by the 4-length array [r1, c1, r2, c2].
+
+Return a 2D array containing the 4-length arrays described above for each group of farmland in land. If there are no groups of farmland, return an empty array. You may return the answer in any order.
+
+```
+Example 1:
+Input: land = [[1,0,0],[0,1,1],[0,1,1]]
+Output: [[0,0,0,0],[1,1,2,2]]
+Explanation:
+The first group has a top left corner at land[0][0] and a bottom right corner at land[0][0].
+The second group has a top left corner at land[1][1] and a bottom right corner at land[2][2].
+
+Example 2:
+Input: land = [[1,1],[1,1]]
+Output: [[0,0,1,1]]
+Explanation:
+The first group has a top left corner at land[0][0] and a bottom right corner at land[1][1].
+
+Example 3:
+Input: land = [[0]]
+Output: []
+Explanation:
+There are no groups of farmland.
+```
+
+== Approach
+- Take visited boolean array, init to false
+- Traverse the input array. When start of land `1` is found:
+-- Find the cols until when land is present (ie width)
+-- Find the rows until when land is present (ie height) 
+-- Mark land as true in visited array
+-- Note start, end points of farmland
+- While traversing array donot enter visited farmland
+
+== Complexity
+- Time complexity: O(mn)
+
+- Space complexity: O(mn)
+
+== Code
+=== C++
+```cpp 
+class Solution {
+
+public:
+    vector<vector<int>> findFarmland(vector<vector<int>>& land) {
+        int rows = land.size();
+        int cols = land[0].size();
+
+        vector<vector<bool>> visited(rows, vector<bool>(cols, false));
+        vector<vector<int>> ans;
+
+        for (int i = 0; i < rows; ++i) {
+            for (int j = 0; j < cols; ++j) {
+
+                // Starting of farmland and cell is not visited
+                if (land[i][j] == 1 && !visited[i][j]) {
+
+                    // Find rows of farmland. [1][1], [2][1]
+                    int r2 = i;
+                    while (r2 + 1 < rows && land[r2 + 1][j] == 1) {
+                        ++r2;
+                    }
+
+                    // Find cols of farmland. [1][1], [1][2]
+                    int c2 = j;
+                    while (c2 + 1 < cols && land[r2][c2 + 1] == 1) {
+                        ++c2;
+                    }
+
+                    // Mark complete farmland visited
+                    for (int r = i; r <= r2; ++r) {
+                        for (int c = j; c <= c2; ++c) {
+                            visited[r][c] = true;
+                        }
+                    }
+
+                    // Note start(row,col) and end(row,col) of farmland
+                    ans.push_back({i, j, r2, c2});
+                }
+            }
+        }
+
+        return ans;
+    }
+};
+```
+
+=== Go
+```go
+func findFarmland(land [][]int) [][]int {
+rows := len(land)
+	if rows == 0 {
+		return [][]int{}
+	}
+	cols := len(land[0])
+
+	visited := make([][]bool, rows)
+	for i := range visited {
+		visited[i] = make([]bool, cols) // zero-initialized to false
+	}
+	ans := [][]int{}
+
+	for i := 0; i < rows; i++ {
+		for j := 0; j < cols; j++ {
+			// Starting of farmland and cell is not visited
+			if land[i][j] == 1 && !visited[i][j] {
+				// Find bottom row of farmland
+				r2 := i
+				for r2+1 < rows && land[r2+1][j] == 1 {
+					r2++
+				}
+
+				// Find right column of farmland
+				c2 := j
+				for c2+1 < cols && land[r2][c2+1] == 1 {
+					c2++
+				}
+
+				// Mark complete farmland visited
+				for r := i; r <= r2; r++ {
+					for c := j; c <= c2; c++ {
+						visited[r][c] = true
+					}
+				}
+
+				// Record start (row, col) and end (row, col) of farmland
+				ans = append(ans, []int{i, j, r2, c2})
+			}
+		}
+	}
+
+	return ans
+}v
+```
